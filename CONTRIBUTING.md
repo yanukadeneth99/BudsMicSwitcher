@@ -1,29 +1,30 @@
 # Contributing to BudsMicSwitcher
 
-Thanks for helping! This project is small on purpose. Please keep changes simple and easy to read.
+Thanks for wanting to help! This project **accepts issues, not pull requests**. All code changes are made by the maintainer, so the app stays small, consistent and safe. Pull requests will be closed without review. You're still free to fork it under the [MIT License](LICENSE).
 
 ## Report a bug
 
-Open an issue and include:
+[Open an issue](https://github.com/yanukadeneth99/BudsMicSwitcher/issues/new/choose) and include:
 
 - your macOS version and earbud or headset model,
 - what you expected and what happened,
-- the output of `BudsMicSwitcher --status` taken while the problem is happening.
+- the output of the command below, taken while the problem is happening:
 
-## Add a call app
+```bash
+~/Applications/BudsMicSwitcher.app/Contents/MacOS/BudsMicSwitcher --status
+```
 
-1. Start a call in the app, then run `~/Applications/BudsMicSwitcher.app/Contents/MacOS/BudsMicSwitcher --status`.
-2. Copy the bundle ID shown under "Apps using a mic now".
-3. Add it to `callAppPrefixes` in `Sources/main.swift` with a short comment naming the app.
-4. Run `./install.sh` and test a real call.
+## Ask for a call app
 
-## Pull requests
+If your call app isn't detected, start a call in it, run the `--status` command above, and open an issue with the ID shown under "Apps using a mic now".
 
-- One change per pull request, with a clear title.
-- Build with `./build.sh` before opening it; it must compile with no errors.
-- Every code change gets a short comment saying **what** it does and **why**, written for a new developer.
-- No new dependencies, frameworks or network access.
-- Describe how you tested it (which Mac, which earbuds, which call app).
+## Ideas and feedback
+
+Open an issue describing what you'd like and why.
+
+## Security problems
+
+Please don't open a public issue. Follow [SECURITY.md](SECURITY.md).
 
 ## Code of conduct
 

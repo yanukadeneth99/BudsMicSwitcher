@@ -28,3 +28,13 @@ When any app opens a Bluetooth Classic headset's mic, macOS moves the headset to
 - Author is YASHURA (hello@yashura.io). Bundle ID and LaunchAgent label are `io.yashura.budsmicswitcher`.
 - When releasing, bump the version in `Sources/main.swift` (`appVersion`), `build.sh` (`CFBundleShortVersionString`), `docs/guide.html`, and `CHANGELOG.md`.
 - The CI workflow pins actions by commit hash; keep it that way when updating.
+
+## Website
+
+- `website/` is the product page for https://budsmicswitcher.yashura.io: one static `index.html`, no build step. It is not deployed from this repo yet; any static host can serve the folder as-is.
+- `website/assets/` holds copies of `branding/logo.png` and `docs/hero.svg` so the folder works on its own. Re-copy them when the originals change. `og.png` is the 1200x630 social preview image.
+- The install commands appear in README, `docs/guide.html` and `website/index.html`; keep all three in sync.
+
+## Contributions
+
+- This project takes issues only, no outside pull requests (see CONTRIBUTING.md and the PR template). Don't write docs that invite PRs.

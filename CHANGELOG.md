@@ -2,6 +2,17 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Product website in `website/` for budsmicswitcher.yashura.io.
+
+### Changed
+
+- README rewritten to lead with a simple before/after picture; technical details moved into collapsible sections.
+- The project now takes issues only, not pull requests.
+
 ## [1.0.0] - 2026-11-28
 
 ### Added

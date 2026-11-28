@@ -1,0 +1,285 @@
+<!doctype html>
+<!-- BudsMicSwitcher product page, served at https://budsmicswitcher.yashura.io. WHY one static file: no build step and no framework, so any static host (GitHub Pages, Vercel, Netlify, Cloudflare Pages) can serve the website/ folder as-is. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BudsMicSwitcher: fix muffled Bluetooth earbuds on Mac</title>
+<meta name="description" content="Bluetooth earbuds sound muffled on your Mac? BudsMicSwitcher is a free menu-bar app that keeps music in full stereo and uses your earbuds' mic only during calls.">
+<link rel="canonical" href="https://budsmicswitcher.yashura.io/">
+<meta name="theme-color" content="#14110F">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- WHY: these tags control the preview card when the link is shared on X, Slack, iMessage, etc. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://budsmicswitcher.yashura.io/">
+<meta property="og:title" content="BudsMicSwitcher: fix muffled Bluetooth earbuds on Mac">
+<meta property="og:description" content="Keep music in full stereo. Use your earbuds' mic only during calls. Free and open source.">
+<meta property="og:image" content="https://budsmicswitcher.yashura.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- WHY: structured data helps search engines show this as a free macOS app. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BudsMicSwitcher",
+  "operatingSystem": "macOS 14.2 or later",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "A free menu-bar app that keeps Bluetooth earbuds in full stereo on a Mac and uses the earbuds' microphone only during calls.",
+  "url": "https://budsmicswitcher.yashura.io/",
+  "downloadUrl": "https://github.com/yanukadeneth99/BudsMicSwitcher",
+  "softwareVersion": "1.0.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "YASHURA", "email": "hello@yashura.io" }
+}
+</script>
+
+<style>
+  :root {
+    --ink: #14110F; --ink-2: #2B2521; --paper: #FFF8F0; --card: #FFFFFF; --line: #EDE2D6;
+    --signal: #FF6A3D; --signal-deep: #B8401B; --stone: #8C7F75; --soft: #5E544D; --cream: #FFF4E8;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: -0.025em; line-height: 1.1; margin: 0; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--signal); margin-bottom: 12px; }
+  section { padding: 96px 0; }
+  h2 { font-size: clamp(30px, 4.5vw, 44px); margin-bottom: 16px; }
+  .lead { color: var(--soft); font-size: 19px; max-width: 620px; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 8px; }
+
+  /* Buttons. WHY the press effect: a slight scale-down on click makes buttons feel responsive. */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 650; font-size: 16px; text-decoration: none; cursor: pointer; border: 0; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--signal); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1.5px #4A403A; }
+  @media (hover: hover) {
+    .btn-primary:hover { background: #FF7F59; }
+    .btn-ghost:hover { background: var(--ink-2); }
+  }
+
+  /* Header */
+  header { position: absolute; inset: 0 0 auto; z-index: 2; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--cream); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; }
+  header nav a { color: #D9CCBF; text-decoration: none; font-size: 15px; margin-left: 24px; cursor: pointer; }
+  @media (hover: hover) { header nav a:hover { color: var(--cream); } }
+
+  /* Hero */
+  .hero { background: var(--ink); color: var(--cream); padding: 150px 0 110px; text-align: center; }
+  .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 860px; margin: 0 auto 22px; }
+  .hero h1 em { font-style: normal; color: var(--signal); }
+  .hero .lead { color: #D9CCBF; margin: 0 auto 40px; font-size: clamp(17px, 2.2vw, 21px); }
+  .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .fine { margin-top: 18px; font-size: 14px; color: var(--stone); }
+
+  /* The animated switch: the app's idea in one moving picture. Knob moves between music (left) and call (right). */
+  .demo { margin: 64px auto 0; width: min(440px, 100%); }
+  .track { position: relative; height: 112px; border-radius: 999px; background: var(--ink-2); }
+  .knob { position: absolute; top: 8px; left: 8px; width: 96px; height: 96px; border-radius: 50%; background: var(--signal); animation: knob 6s var(--ease-out) infinite; }
+  .side { position: absolute; top: 50%; width: 96px; display: grid; place-items: center; transform: translateY(-50%); }
+  .side svg { width: 40px; height: 40px; }
+  .side.left { left: 8px; } .side.right { right: 8px; }
+  .side.left svg { animation: icon-left 6s var(--ease-out) infinite; }
+  .side.right svg { animation: icon-right 6s var(--ease-out) infinite; }
+  .labels { position: relative; height: 28px; margin-top: 18px; font-weight: 600; color: #D9CCBF; }
+  .labels span { position: absolute; inset: 0; }
+  .labels .l1 { animation: fade-a 6s ease infinite; }
+  .labels .l2 { animation: fade-b 6s ease infinite; opacity: 0; }
+  @keyframes knob { 0%, 42% { transform: translateX(0); background: var(--signal); } 50%, 92% { transform: translateX(calc(min(440px, 100vw - 48px) - 112px)); background: var(--cream); } 100% { transform: translateX(0); background: var(--signal); } }
+  @keyframes icon-left { 0%, 42% { color: var(--cream); } 50%, 92% { color: var(--stone); } 100% { color: var(--cream); } }
+  @keyframes icon-right { 0%, 42% { color: var(--stone); } 50%, 92% { color: var(--ink); } 100% { color: var(--stone); } }
+  @keyframes fade-a { 0%, 42% { opacity: 1; } 47%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes fade-b { 0%, 45% { opacity: 0; } 50%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+  /* WHY: people who turn on "Reduce motion" get a still picture instead of a looping animation. */
+  @media (prefers-reduced-motion: reduce) {
+    .knob, .side svg, .labels span { animation: none; }
+    .side.left svg { color: var(--cream); } .side.right svg { color: var(--stone); }
+  }
+
+  /* Before / after */
+  .compare img { width: 100%; height: auto; display: block; margin-top: 40px; border-radius: 28px; box-shadow: 0 1px 0 var(--line), 0 30px 60px -30px rgba(20,17,15,0.25); }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 40px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+  .feature .ico { width: 46px; height: 46px; border-radius: 14px; background: #FFE8DF; display: grid; place-items: center; font-size: 22px; margin-bottom: 18px; }
+  .feature h3 { font-size: 19px; margin-bottom: 6px; }
+  .feature p { color: var(--soft); font-size: 15.5px; }
+
+  /* Install steps */
+  .install { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .steps { display: grid; gap: 14px; margin-top: 40px; max-width: 760px; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; }
+  .num { width: 44px; height: 44px; border-radius: 50%; background: var(--signal); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  .step h3 { font-size: 18px; margin: 10px 0 8px; }
+  .step p { color: var(--soft); font-size: 15.5px; }
+  .cmd { display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--cream); border-radius: 14px; padding: 6px 6px 6px 18px; margin-top: 10px; }
+  .cmd code { flex: 1; font: 14.5px/1.5 "SF Mono", ui-monospace, Menlo, monospace; overflow-x: auto; white-space: nowrap; padding: 8px 0; }
+  .cmd code::before { content: "$ "; color: var(--signal); }
+  .copy { flex: none; background: var(--ink-2); color: var(--cream); border: 0; border-radius: 10px; padding: 9px 14px; font: 600 13px -apple-system, sans-serif; cursor: pointer; min-width: 74px; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+  .copy:active { transform: scale(0.96); }
+  @media (hover: hover) { .copy:hover { background: #3A322D; } }
+  kbd { font: 600 13px -apple-system, sans-serif; background: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; }
+  .note { margin-top: 28px; padding: 18px 22px; border-radius: 0 16px 16px 0; border-left: 4px solid var(--signal); background: #FFF0E8; color: var(--soft); font-size: 15.5px; max-width: 760px; }
+
+  /* FAQ */
+  .faq { margin-top: 36px; max-width: 760px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 20px 36px 20px 0; font-weight: 650; font-size: 18px; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font-size: 26px; font-weight: 400; color: var(--stone); transition: transform 200ms var(--ease-out); }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--soft); padding: 0 0 22px; font-size: 16px; }
+
+  footer { background: var(--ink); color: #D9CCBF; padding: 56px 0; font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+  footer a { color: var(--cream); text-underline-offset: 3px; }
+  footer .brand { color: var(--cream); }
+
+  @media (max-width: 640px) {
+    section { padding: 72px 0; }
+    header nav a:not(:last-child) { display: none; }
+    .hero { padding-top: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="BudsMicSwitcher home"><img src="assets/logo.png" alt="" width="34" height="34">BudsMicSwitcher</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/yanukadeneth99/BudsMicSwitcher">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Your earbuds sound muffled on your Mac? <em>Fix it.</em></h1>
+      <p class="lead">BudsMicSwitcher keeps your music in full stereo and lends your earbuds' mic to calls only. Automatically.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#install">Install free</a>
+        <a class="btn btn-ghost" href="https://github.com/yanukadeneth99/BudsMicSwitcher">View on GitHub</a>
+      </div>
+      <p class="fine">Free &amp; open source · macOS 14.2 or later · Any Bluetooth earbuds</p>
+
+      <div class="demo" role="img" aria-label="A switch that moves between music mode, with full stereo, and call mode, with the earbuds' mic on.">
+        <div class="track">
+          <div class="knob"></div>
+          <div class="side left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="14" width="4" height="6" rx="1.5" fill="currentColor"/></svg></div>
+          <div class="side right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+        </div>
+        <div class="labels" aria-hidden="true"><span class="l1">🎵 Listening: full stereo</span><span class="l2">📞 On a call: earbuds' mic on</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="compare">
+    <div class="wrap">
+      <div class="eyebrow">The problem</div>
+      <h2>Bluetooth earbuds can't do both at once</h2>
+      <p class="lead">The moment any app opens your earbuds' microphone, your Mac switches them to "phone call" sound: mono and muffled. BudsMicSwitcher keeps the earbuds' mic closed until you're actually on a call.</p>
+      <img src="assets/hero.svg" width="1200" height="520" alt="Without the app, music sounds muffled whenever an app has the earbuds' mic open. With the app, music stays in full stereo and the earbuds' mic is used only during calls." loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">What you get</div>
+      <h2>Set it once. Forget about it.</h2>
+      <div class="features">
+        <div class="feature"><div class="ico" aria-hidden="true">🎧</div><h3>Music sounds great</h3><p>Your earbuds stay in full stereo while you listen to music, videos and games.</p></div>
+        <div class="feature"><div class="ico" aria-hidden="true">🎤</div><h3>Calls just work</h3><p>Join Zoom, Meet, Teams or Discord and your earbuds' mic turns on by itself.</p></div>
+        <div class="feature"><div class="ico" aria-hidden="true">🪄</div><h3>Fully automatic</h3><p>Lives in your menu bar, starts with your Mac, and switches back the second you hang up.</p></div>
+        <div class="feature"><div class="ico" aria-hidden="true">🔒</div><h3>Private</h3><p>Never records or listens to audio, never goes online. Every line of code is public.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="install">
+    <div class="wrap">
+      <div class="eyebrow">Install · about 10 minutes</div>
+      <h2>Three commands and you're done</h2>
+      <p class="lead">No coding needed. You'll paste three lines into the Terminal app.</p>
+
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div>
+          <h3>Open Terminal</h3>
+          <p>Press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b>, and press <kbd>Return</kbd>.</p>
+        </div></div>
+        <div class="step"><div class="num">2</div><div>
+          <h3>Install Apple's free developer tools</h3>
+          <p>A window pops up: click <b>Install</b> and wait. If it says "already installed", skip ahead.</p>
+          <div class="cmd"><code>xcode-select --install</code><button class="copy" type="button">Copy</button></div>
+        </div></div>
+        <div class="step"><div class="num">3</div><div>
+          <h3>Download BudsMicSwitcher</h3>
+          <div class="cmd"><code>git clone https://github.com/yanukadeneth99/BudsMicSwitcher.git</code><button class="copy" type="button">Copy</button></div>
+        </div></div>
+        <div class="step"><div class="num">4</div><div>
+          <h3>Install and start it</h3>
+          <p>When it says <b>Installed</b>, a headphones icon appears in your menu bar.</p>
+          <div class="cmd"><code>cd BudsMicSwitcher &amp;&amp; ./install.sh</code><button class="copy" type="button">Copy</button></div>
+        </div></div>
+      </div>
+
+      <p class="note"><b>One quick setting:</b> in your call app, set the microphone to <b>"Same as System"</b> or <b>"Default"</b>, so BudsMicSwitcher can hand it your earbuds' mic. Prefer pictures? Get the <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/blob/main/docs/BudsMicSwitcher-User-Guide.pdf">step-by-step PDF guide</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Questions</div>
+      <h2>Good to know</h2>
+      <div class="faq">
+        <details><summary>Does it work with my earbuds?</summary><p>Yes, if they're Bluetooth. It works with any Bluetooth earbuds or headset, including AirPods, Galaxy Buds, Sony, Bose, Nothing and CMF.</p></details>
+        <details><summary>Which call apps does it support?</summary><p>Zoom, Microsoft Teams, Discord, Slack, FaceTime, WhatsApp and Telegram, plus calls in Chrome, Safari, Arc, Brave, Edge and Firefox (like Google Meet).</p></details>
+        <details><summary>Why does music still sound muffled during a call?</summary><p>That's Bluetooth itself. While the earbuds' mic is on, only call-quality sound is possible. Full stereo comes back as soon as you hang up.</p></details>
+        <details><summary>Is it safe?</summary><p>Yes. It runs without admin rights, never records audio, and never connects to the internet. It only checks which apps are using a mic. All of its code is on GitHub.</p></details>
+        <details><summary>How do I remove it?</summary><p>Open Terminal and run <code>cd BudsMicSwitcher &amp;&amp; ./uninstall.sh</code>. It removes everything it installed.</p></details>
+        <details><summary>Something isn't working. Where do I go?</summary><p>Open an issue on <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/issues">GitHub</a> or email <a href="mailto:hello@yashura.io">hello@yashura.io</a>.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="28" height="28">BudsMicSwitcher</a>
+    <span>Made by <b>YASHURA</b> · <a href="mailto:hello@yashura.io">hello@yashura.io</a> · <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/blob/main/LICENSE">MIT License</a></span>
+  </div>
+</footer>
+
+<script>
+  // WHAT: makes each "Copy" button copy its command. WHY: saves people from selecting text by hand, which is error-prone for newcomers.
+  document.querySelectorAll('.copy').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var code = button.previousElementSibling;
+      function show(label) {
+        button.textContent = label;
+        setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+      }
+      // WHY the fallback: some browsers block clipboard access; then we select the command so the visitor can press ⌘C themselves.
+      navigator.clipboard.writeText(code.textContent).then(function () { show('Copied'); }, function () {
+        window.getSelection().selectAllChildren(code);
+        show('Press ⌘C');
+      });
+    });
+  });
+</script>
+</body>
+</html>
