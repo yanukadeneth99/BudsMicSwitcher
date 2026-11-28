@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- README hero: the same day shown twice (listening, a call, listening again), without and with BudsMicSwitcher. It has its own background so it reads well in GitHub light and dark mode. -->
+  <defs>
+    <g id="head" fill="none" stroke-width="5" stroke-linecap="round"><path d="M-16 6v-6a16 16 0 0 1 32 0v6"/><rect x="-20" y="2" width="9" height="14" rx="3"/><rect x="11" y="2" width="9" height="14" rx="3"/></g>
+    <g id="mic" fill="none" stroke-width="5" stroke-linecap="round"><rect x="-7" y="-16" width="14" height="24" rx="7"/><path d="M-14 0a14 14 0 0 0 28 0M0 14v6M-8 20h16"/></g>
+  </defs>
+
+  <rect width="1200" height="520" rx="28" fill="#FFF8F0"/>
+
+  <!-- Column headings: a normal day -->
+  <g font-size="20" font-weight="600" fill="#8C7F75" text-anchor="middle">
+    <text x="455" y="70">🎵 Listening to music</text>
+    <text x="745" y="70">📞 On a call</text>
+    <text x="1035" y="70">🎵 Listening again</text>
+  </g>
+
+  <!-- Row 1: without the app -->
+  <text x="60" y="168" font-size="24" font-weight="700" fill="#14110F">Without</text>
+  <text x="60" y="198" font-size="17" fill="#8C7F75">if any app has the</text>
+  <text x="60" y="222" font-size="17" fill="#8C7F75">earbuds' mic open</text>
+  <g font-size="21" font-weight="600" fill="#5E544D" text-anchor="middle">
+    <rect x="320" y="120" width="270" height="110" rx="20" fill="#EFE9E3"/>
+    <text x="455" y="185">😖 Muffled, mono</text>
+    <rect x="610" y="120" width="270" height="110" rx="20" fill="#EFE9E3"/>
+    <text x="745" y="185">🎤 Call works</text>
+    <rect x="900" y="120" width="270" height="110" rx="20" fill="#EFE9E3"/>
+    <text x="1035" y="185">😖 Still muffled</text>
+  </g>
+
+  <!-- Row 2: with the app -->
+  <text x="60" y="330" font-size="24" font-weight="700" fill="#FF6A3D">With</text>
+  <text x="60" y="360" font-size="17" fill="#8C7F75">BudsMicSwitcher</text>
+  <text x="60" y="384" font-size="17" fill="#8C7F75">running</text>
+  <g font-size="21" font-weight="700" text-anchor="middle">
+    <rect x="320" y="282" width="270" height="110" rx="20" fill="#FF6A3D"/>
+    <use href="#head" x="455" y="318" stroke="#FFF4E8"/>
+    <text x="455" y="370" fill="#FFF4E8">Full stereo</text>
+    <rect x="610" y="282" width="270" height="110" rx="20" fill="#14110F"/>
+    <use href="#mic" x="745" y="320" stroke="#FFF4E8"/>
+    <text x="745" y="370" fill="#FFF4E8">Earbuds' mic on</text>
+    <rect x="900" y="282" width="270" height="110" rx="20" fill="#FF6A3D"/>
+    <use href="#head" x="1035" y="318" stroke="#FFF4E8"/>
+    <text x="1035" y="370" fill="#FFF4E8">Full stereo again</text>
+  </g>
+
+  <text x="600" y="470" font-size="19" fill="#5E544D" text-anchor="middle">It switches by itself. Nothing to click.</text>
+</svg>
