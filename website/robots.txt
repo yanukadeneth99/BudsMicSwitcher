@@ -1,4 +1,38 @@
+# WHAT: lets every search engine and AI assistant read the whole site. WHY: the project is open source and wants to be found in normal search and in AI answers (ChatGPT, Claude, Perplexity, Gemini, Apple Intelligence). AI crawlers are named one by one because some only follow rules that mention them.
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://budsmicswitcher.yashura.io/sitemap.xml

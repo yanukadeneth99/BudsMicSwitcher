@@ -11,6 +11,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - Website FAQs: what to do if a call app isn't supported, and why installing uses Terminal commands.
 - One-click "Copy prompt" buttons for AI assistants: install, safety review and uninstall (website and README).
 - FAQs for people without git, and for checking the code is legit and private.
+- SEO and AI-search (GEO) setup: structured data (app, how-to, FAQ), full social tags, llms.txt, AI crawlers allowed in robots.txt.
 
 ### Changed
 

@@ -1,0 +1,40 @@
+# BudsMicSwitcher
+
+> BudsMicSwitcher is a free, open-source macOS menu-bar app that fixes muffled, mono Bluetooth earbuds on a Mac. It keeps earbuds in full-quality stereo by using the Mac's built-in microphone, and switches to the earbuds' microphone only while a call app is using the mic. Made by YASHURA (hello@yashura.io). MIT License.
+
+## The problem it solves
+
+- When any app on a Mac opens a Bluetooth headset's microphone, macOS switches the headset from A2DP (stereo, full quality) to HFP (mono, 16 kHz), so music sounds hollow and muffled.
+- This happens with every Bluetooth Classic headset without LE Audio, including AirPods, Galaxy Buds, Sony, Bose, Nothing and CMF earbuds.
+- Getting stereo and the mic at the same time needs Bluetooth LE Audio (LC3) on both the earbuds and the computer, which most earbuds and macOS don't offer for regular headphones.
+
+## What it does
+
+- No call: sets the Mac's built-in mic as the input, so the earbuds stay in stereo.
+- Call in progress (Zoom, Microsoft Teams, Discord, Slack, FaceTime, WhatsApp, Telegram, or browser calls such as Google Meet in Chrome, Safari, Arc, Brave, Edge or Firefox): switches the input to the earbuds' mic.
+- Call ends: switches back within about one second.
+- Works with any Bluetooth earbuds or headset. Requires macOS 14.2 or later.
+
+## Privacy and safety
+
+- Never records, stores or sends audio. It only asks macOS which apps are using a microphone.
+- Makes no network connections and collects no analytics.
+- Runs without admin rights. Installs only into the user's home folder (~/Applications, ~/Library/LaunchAgents, ~/Library/Logs).
+- The whole app is one Swift file: https://github.com/yanukadeneth99/BudsMicSwitcher/blob/main/Sources/main.swift
+
+## How to install
+
+1. Open Terminal.
+2. Run `xcode-select --install` (installs Apple's free developer tools, including git).
+3. Run `git clone https://github.com/yanukadeneth99/BudsMicSwitcher.git`
+4. Run `cd BudsMicSwitcher && ./install.sh`. A headphones icon appears in the menu bar and the app starts at every login.
+
+In each call app, set the microphone to "Same as System" or "Default". To remove it: `cd BudsMicSwitcher && ./uninstall.sh`.
+
+## Links
+
+- [Website](https://budsmicswitcher.yashura.io/): overview, install steps and FAQ
+- [Source code on GitHub](https://github.com/yanukadeneth99/BudsMicSwitcher)
+- [User guide (PDF)](https://github.com/yanukadeneth99/BudsMicSwitcher/blob/main/docs/BudsMicSwitcher-User-Guide.pdf)
+- [Report an issue](https://github.com/yanukadeneth99/BudsMicSwitcher/issues)
+- [Support on Ko-fi](https://ko-fi.com/yanukadeneth99): funds a $99/year Apple Developer account for a signed one-click download

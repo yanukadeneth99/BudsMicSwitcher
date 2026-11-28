@@ -5,9 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BudsMicSwitcher: fix muffled Bluetooth earbuds on Mac</title>
-<meta name="description" content="Bluetooth earbuds sound muffled on your Mac? BudsMicSwitcher is a free menu-bar app that keeps music in full stereo and uses your earbuds' mic only during calls.">
+<meta name="description" content="Bluetooth earbuds sound muffled on your Mac? BudsMicSwitcher is a free menu-bar app that keeps music in stereo and uses the earbuds' mic only on calls.">
 <link rel="canonical" href="https://budsmicswitcher.yashura.io/">
 <meta name="theme-color" content="#14110F">
+<meta name="author" content="YASHURA">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<!-- WHY: llms.txt is a plain-text summary written for AI assistants (an emerging convention). -->
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
@@ -17,23 +21,197 @@
 <meta property="og:title" content="BudsMicSwitcher: fix muffled Bluetooth earbuds on Mac">
 <meta property="og:description" content="Keep music in full stereo. Use your earbuds' mic only during calls. Free and open source.">
 <meta property="og:image" content="https://budsmicswitcher.yashura.io/assets/og.png">
+<meta property="og:site_name" content="BudsMicSwitcher">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BudsMicSwitcher: Muffled earbuds on your Mac? Fixed. Full stereo for music, earbuds' mic only for calls.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BudsMicSwitcher: fix muffled Bluetooth earbuds on Mac">
+<meta name="twitter:description" content="Keep music in full stereo. Use your earbuds' mic only during calls. Free and open source.">
+<meta name="twitter:image" content="https://budsmicswitcher.yashura.io/assets/og.png">
 
-<!-- WHY: structured data helps search engines show this as a free macOS app. -->
+<!-- WHY: structured data (schema.org) tells search engines and AI assistants exactly what this is: a free macOS app, who makes it, how to install it, and the FAQ answers. The FAQ part is generated from the visible FAQ so they always match. -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "BudsMicSwitcher",
-  "operatingSystem": "macOS 14.2 or later",
-  "applicationCategory": "UtilitiesApplication",
-  "description": "A free menu-bar app that keeps Bluetooth earbuds in full stereo on a Mac and uses the earbuds' microphone only during calls.",
-  "url": "https://budsmicswitcher.yashura.io/",
-  "downloadUrl": "https://github.com/yanukadeneth99/BudsMicSwitcher",
-  "softwareVersion": "1.0.0",
-  "license": "https://opensource.org/licenses/MIT",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Organization", "name": "YASHURA", "email": "hello@yashura.io" }
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://budsmicswitcher.yashura.io/#org",
+   "name": "YASHURA",
+   "email": "hello@yashura.io",
+   "url": "https://yashura.io"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://budsmicswitcher.yashura.io/#website",
+   "url": "https://budsmicswitcher.yashura.io/",
+   "name": "BudsMicSwitcher",
+   "publisher": {
+    "@id": "https://budsmicswitcher.yashura.io/#org"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://budsmicswitcher.yashura.io/#app",
+   "name": "BudsMicSwitcher",
+   "alternateName": "Buds Mic Switcher",
+   "description": "A free, open-source macOS menu-bar app that fixes muffled Bluetooth earbuds on a Mac. It keeps earbuds in full-quality stereo (A2DP) by using the Mac's built-in microphone, and switches to the earbuds' microphone only while a call app such as Zoom, Google Meet, Microsoft Teams or Discord is using the mic.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "macOS 14.2 or later",
+   "softwareVersion": "1.0.0",
+   "url": "https://budsmicswitcher.yashura.io/",
+   "downloadUrl": "https://github.com/yanukadeneth99/BudsMicSwitcher",
+   "installUrl": "https://budsmicswitcher.yashura.io/#install",
+   "codeRepository": "https://github.com/yanukadeneth99/BudsMicSwitcher",
+   "sameAs": [
+    "https://github.com/yanukadeneth99/BudsMicSwitcher"
+   ],
+   "screenshot": "https://budsmicswitcher.yashura.io/assets/og.png",
+   "image": "https://budsmicswitcher.yashura.io/assets/logo.png",
+   "license": "https://opensource.org/licenses/MIT",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "Keeps Bluetooth earbuds in full stereo while listening",
+    "Switches to the earbuds' microphone automatically during calls",
+    "Supports Zoom, Microsoft Teams, Discord, Slack, FaceTime, WhatsApp, Telegram and browser calls such as Google Meet",
+    "Works with any Bluetooth earbuds or headset, including AirPods",
+    "No audio recording, no network access, no admin rights",
+    "Starts automatically at login"
+   ],
+   "author": {
+    "@id": "https://budsmicswitcher.yashura.io/#org"
+   },
+   "publisher": {
+    "@id": "https://budsmicswitcher.yashura.io/#org"
+   },
+   "dateModified": "2026-11-28"
+  },
+  {
+   "@type": "HowTo",
+   "name": "How to install BudsMicSwitcher on a Mac",
+   "totalTime": "PT10M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Open Terminal",
+     "text": "Press Command + Space, type Terminal, and press Return."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Install Apple's free developer tools",
+     "text": "Run: xcode-select --install. This also installs git."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Download BudsMicSwitcher",
+     "text": "Run: git clone https://github.com/yanukadeneth99/BudsMicSwitcher.git"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Install and start it",
+     "text": "Run: cd BudsMicSwitcher && ./install.sh. A headphones icon appears in the menu bar."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://budsmicswitcher.yashura.io/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does it work with my earbuds?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if they're Bluetooth. It works with any Bluetooth earbuds or headset, including AirPods, Galaxy Buds, Sony, Bose, Nothing and CMF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which call apps does it support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Zoom, Microsoft Teams, Discord, Slack, FaceTime, WhatsApp and Telegram, plus calls in Chrome, Safari, Arc, Brave, Edge and Firefox (like Google Meet)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "My call app isn't on the list. What do I do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tell us and we'll add it. Open an issue on GitHub or email hello@yashura.io with the app's name. If you can, start a call in it and include the output of this Terminal command, which shows the app's ID: ~/Applications/BudsMicSwitcher.app/Contents/MacOS/BudsMicSwitcher --status"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why do I have to type commands? Can't I just download it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. To let you download and open an app without warnings, Apple requires the developer to sign it with a paid Apple Developer account ($99 a year). Until then, these commands build the app on your own Mac from its public source code, which macOS trusts. Here's what each one does: xcode-select --install installs Apple's free developer tools, which turn the source code into an app. git clone … downloads the source code from GitHub, where anyone can read it. ./install.sh builds the app, puts it in your Applications folder, and starts it when you log in. Prefer not to type them yourself? Let an AI assistant do it: Want a one-click download instead? Help fund the developer account."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I don't have git. What do I do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You don't need to install it separately. Step 2's command, xcode-select --install, installs Apple's free developer tools, and git comes with them. To check it worked, run git --version in Terminal; it should print a version number."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does music still sound muffled during a call?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That's Bluetooth itself. While the earbuds' mic is on, only call-quality sound is possible. Full stereo comes back as soon as you hang up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It runs without admin rights, never records audio, and never connects to the internet. It only checks which apps are using a mic. All of its code is on GitHub, so you don't have to take our word for it. Ask an AI to check it for you:"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can I check the code is legit and private?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You don't have to trust us. Here's how to check for yourself: 1. It's all public. The whole app is one file, Sources/main.swift (about 240 lines), with a plain-English comment on every part. 2. You build it yourself. Nothing pre-made is downloaded. Your Mac turns that same public code into the app, so what you read is what runs. 3. No internet, no audio. The code never opens a network connection and never reads sound. It only asks macOS which apps are using a mic. 4. Get a second opinion. Paste this into any AI assistant that can read web pages (like ChatGPT, Claude or Gemini). It reviews the code and quotes the exact lines behind each answer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I remove it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open Terminal and run cd BudsMicSwitcher && ./uninstall.sh. It removes everything it installed. Or let an AI assistant do it:"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Something isn't working. Where do I go?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open an issue on GitHub or email hello@yashura.io."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 
