@@ -10,6 +10,7 @@
   <a href="#install"><img src="https://img.shields.io/badge/Install-3%20steps-FF6A3D" alt="Install in 3 steps"></a>
   <img src="https://img.shields.io/badge/macOS-14.2%2B-14110F" alt="macOS 14.2+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/free-open%20source-8C7F75" alt="Free and open source"></a>
+  <a href="https://ko-fi.com/yanukadeneth99"><img src="https://img.shields.io/badge/Ko--fi-support-FF6A3D?logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
 </p>
 
 <p align="center">
@@ -43,6 +44,8 @@ cd BudsMicSwitcher && ./install.sh
 When it says **Installed**, a 🎧 icon shows up in your menu bar. That's it.
 
 📄 **Prefer pictures?** Follow the [step-by-step guide (PDF)](docs/BudsMicSwitcher-User-Guide.pdf).
+
+> **Why commands instead of a download?** Apple only lets an app open without warnings if it's signed with a paid developer account ($99/year). Until then, these commands build the app on your own Mac from this public code, which macOS trusts. [Help fund a one-click download ☕](#support-the-project)
 
 ## One quick setting
 
@@ -127,9 +130,17 @@ It shows which apps are using a mic. Open an issue with that ID, or add it to `c
 Only things inside your home folder: the app in `~/Applications`, a login item in `~/Library/LaunchAgents`, and a log in `~/Library/Logs`. No admin rights needed. `./uninstall.sh` removes all of it. See [SECURITY.md](SECURITY.md) for details.
 </details>
 
+## Support the project
+
+Right now you install BudsMicSwitcher with Terminal commands. A **$99/year Apple Developer account** would let us sign the app, so you could just download it and open it.
+
+<a href="https://ko-fi.com/yanukadeneth99"><img src="https://img.shields.io/badge/☕%20Support%20on%20Ko--fi-FF6A3D?style=for-the-badge" alt="Support on Ko-fi"></a>
+
+BudsMicSwitcher stays free and open source either way.
+
 ## Feedback
 
-Found a bug or want another call app supported? [Open an issue](https://github.com/yanukadeneth99/BudsMicSwitcher/issues). This project takes issues but not pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a bug or want another call app supported? [Open an issue](https://github.com/yanukadeneth99/BudsMicSwitcher/issues) or email [hello@yashura.io](mailto:hello@yashura.io). This project takes issues but not pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Author
 

@@ -7,6 +7,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 ### Added
 
 - Product website in `website/` for budsmicswitcher.yashura.io.
+- Ko-fi support links (website, README, GitHub Sponsor button) to fund a signed one-click download.
+- Website FAQs: what to do if a call app isn't supported, and why installing uses Terminal commands.
 
 ### Changed
 

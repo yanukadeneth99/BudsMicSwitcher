@@ -141,6 +141,23 @@
   details[open] summary::after { transform: rotate(45deg); }
   details p { color: var(--soft); padding: 0 0 22px; font-size: 16px; }
 
+  /* Support / Ko-fi */
+  .support { background: var(--ink); color: var(--cream); }
+  .support .lead { color: #D9CCBF; }
+  .support-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  .ctas.left { justify-content: flex-start; margin-top: 28px; }
+  .btn-kofi { background: var(--signal); color: #fff; }
+  @media (hover: hover) { .btn-kofi:hover { background: #FF7F59; } }
+  .fine.dark { color: var(--stone); }
+  .goal { background: var(--ink-2); border-radius: 24px; padding: 32px; }
+  .goal-amount { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; color: var(--signal); line-height: 1; }
+  .goal-label { color: #D9CCBF; margin: 10px 0 18px; font-weight: 600; }
+  .goal ul { margin: 0; padding: 0; list-style: none; color: #D9CCBF; font-size: 15.5px; }
+  .goal li { padding: 8px 0; border-top: 1px solid #3A322D; }
+  .goal li::before { content: "✓  "; color: var(--signal); font-weight: 700; }
+  details code { font: 13.5px "SF Mono", ui-monospace, Menlo, monospace; background: #F3EBE2; border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+  @media (max-width: 760px) { .support-inner { grid-template-columns: 1fr; } }
+
   footer { background: var(--ink); color: #D9CCBF; padding: 56px 0; font-size: 15px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
   footer a { color: var(--cream); text-underline-offset: 3px; }
@@ -161,6 +178,7 @@
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#install">Install</a>
+      <a href="#support">Support</a>
       <a href="https://github.com/yanukadeneth99/BudsMicSwitcher">GitHub</a>
     </nav>
   </div>
@@ -241,6 +259,29 @@
     </div>
   </section>
 
+  <section id="support" class="support">
+    <div class="wrap support-inner">
+      <div>
+        <div class="eyebrow">Support the project</div>
+        <h2>Help make it a one&#8209;click download</h2>
+        <p class="lead">Right now you install BudsMicSwitcher with Terminal commands. A <b>$99/year Apple Developer account</b> lets us sign the app, so you could just download it and open it. No commands, no developer tools.</p>
+        <div class="ctas left">
+          <a class="btn btn-kofi" href="https://ko-fi.com/yanukadeneth99" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
+        </div>
+        <p class="fine dark">Every bit counts. BudsMicSwitcher stays free and open source either way.</p>
+      </div>
+      <div class="goal" aria-label="Goal: 99 US dollars for an Apple Developer account">
+        <div class="goal-amount">$99</div>
+        <div class="goal-label">Apple Developer account · per year</div>
+        <ul>
+          <li>Signed and notarized by Apple</li>
+          <li>Download, open, done</li>
+          <li>Automatic updates later on</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <div class="eyebrow">Questions</div>
@@ -248,6 +289,8 @@
       <div class="faq">
         <details><summary>Does it work with my earbuds?</summary><p>Yes, if they're Bluetooth. It works with any Bluetooth earbuds or headset, including AirPods, Galaxy Buds, Sony, Bose, Nothing and CMF.</p></details>
         <details><summary>Which call apps does it support?</summary><p>Zoom, Microsoft Teams, Discord, Slack, FaceTime, WhatsApp and Telegram, plus calls in Chrome, Safari, Arc, Brave, Edge and Firefox (like Google Meet).</p></details>
+        <details><summary>My call app isn't on the list. What do I do?</summary><p>Tell us and we'll add it. <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/issues/new/choose">Open an issue on GitHub</a> or email <a href="mailto:hello@yashura.io">hello@yashura.io</a> with the app's name. If you can, start a call in it and include the output of this Terminal command, which shows the app's ID: <code>~/Applications/BudsMicSwitcher.app/Contents/MacOS/BudsMicSwitcher --status</code></p></details>
+        <details><summary>Why do I have to type commands? Can't I just download it?</summary><p>Not yet. To let you download and open an app without warnings, Apple requires the developer to sign it with a paid Apple Developer account ($99 a year). Until then, these commands build the app on your own Mac from its public source code, which macOS trusts. Here's what each one does:</p><p><b><code>xcode-select --install</code></b> installs Apple's free developer tools, which turn the source code into an app.<br><b><code>git clone …</code></b> downloads the source code from GitHub, where anyone can read it.<br><b><code>./install.sh</code></b> builds the app, puts it in your Applications folder, and starts it when you log in.</p><p>Want a one-click download instead? <a href="#support">Help fund the developer account.</a></p></details>
         <details><summary>Why does music still sound muffled during a call?</summary><p>That's Bluetooth itself. While the earbuds' mic is on, only call-quality sound is possible. Full stereo comes back as soon as you hang up.</p></details>
         <details><summary>Is it safe?</summary><p>Yes. It runs without admin rights, never records audio, and never connects to the internet. It only checks which apps are using a mic. All of its code is on GitHub.</p></details>
         <details><summary>How do I remove it?</summary><p>Open Terminal and run <code>cd BudsMicSwitcher &amp;&amp; ./uninstall.sh</code>. It removes everything it installed.</p></details>
@@ -260,7 +303,7 @@
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="28" height="28">BudsMicSwitcher</a>
-    <span>Made by <b>YASHURA</b> · <a href="mailto:hello@yashura.io">hello@yashura.io</a> · <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/blob/main/LICENSE">MIT License</a></span>
+    <span>Made by <b>YASHURA</b> · <a href="mailto:hello@yashura.io">hello@yashura.io</a> · <a href="https://ko-fi.com/yanukadeneth99" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/blob/main/LICENSE">MIT License</a></span>
   </div>
 </footer>
 

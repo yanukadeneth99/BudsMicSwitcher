@@ -31,10 +31,15 @@ When any app opens a Bluetooth Classic headset's mic, macOS moves the headset to
 
 ## Website
 
-- `website/` is the product page for https://budsmicswitcher.yashura.io: one static `index.html`, no build step. It is not deployed from this repo yet; any static host can serve the folder as-is.
+- `website/` is the product page for https://budsmicswitcher.yashura.io: one static `index.html`, no build step. Hosted on Coolify: Static build pack, Base Directory `/website`, served by Nginx, no build step.
 - `website/assets/` holds copies of `branding/logo.png` and `docs/hero.svg` so the folder works on its own. Re-copy them when the originals change. `og.png` is the 1200x630 social preview image.
 - The install commands appear in README, `docs/guide.html` and `website/index.html`; keep all three in sync.
 
 ## Contributions
 
 - This project takes issues only, no outside pull requests (see CONTRIBUTING.md and the PR template). Don't write docs that invite PRs.
+
+## Donations
+
+- Ko-fi: https://ko-fi.com/yanukadeneth99 (website Support section, README, `.github/FUNDING.yml`). Goal is the $99/year Apple Developer account so the app can ship as a signed, notarized download.
+- Ko-fi has no read API for totals, only payment webhooks, so the website shows no live progress bar.
