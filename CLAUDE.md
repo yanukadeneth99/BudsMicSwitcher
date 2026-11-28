@@ -1,0 +1,30 @@
+# BudsMicSwitcher
+
+A menu-bar app for macOS 14.2+ that keeps Bluetooth earbuds in stereo (A2DP) mode by using the built-in mic, and switches the input to the earbuds' mic only while a call app is recording. Built for CMF Buds 2 Plus, but it works for any Bluetooth headset.
+
+## Why it exists
+
+When any app opens a Bluetooth Classic headset's mic, macOS moves the headset to HFP (mono, 16 kHz). This can't be fixed on the earbud side: the CMF Buds 2 Plus have no LE Audio, the firmware is closed, and macOS doesn't let apps add Bluetooth profiles. So the app avoids opening the earbuds' mic except during calls.
+
+## Flow
+
+- `Sources/main.swift` is the only source file. `decide()` holds the whole rule. `AppDelegate.check()` runs it every second and changes the default input only when it differs.
+- Call detection uses CoreAudio process objects (`kAudioHardwarePropertyProcessObjectList` + `kAudioProcessPropertyIsRunningInput`). This needs macOS 14.2+ and no mic permission.
+- The app only acts when the default output is a Bluetooth device. The headset mic is found by matching the output device's name.
+- `build.sh` compiles with plain `swiftc` (no Xcode project) and ad-hoc signs. `install.sh` adds a LaunchAgent `io.yashura.budsmicswitcher`. `uninstall.sh` removes it.
+
+## Gotchas
+
+- Compiled with `-swift-version 5`; the Swift 6 language mode's strict concurrency rejects the top-level AppKit setup.
+- Call apps must use "Same as System" (or the default mic) for their mic setting. If an app has a specific mic picked, switching the system default does nothing for it.
+- Browsers are in the call list (for Google Meet), so any website using the mic also switches to the earbuds' mic.
+- Safari records the mic in `com.apple.WebKit.GPU`, not `com.apple.Safari`.
+- Use `BudsMicSwitcher --status` to see the bundle IDs of apps using the mic, then add missing ones to `callAppPrefixes`.
+- `branding/logo.svg` is the source of the logo. `branding/make-icon.sh` turns it into `branding/logo.png` and `Assets/AppIcon.icns` (needs Google Chrome).
+- `docs/guide.html` is the source of the consumer PDF. `docs/make-pdf.sh` prints it to `docs/BudsMicSwitcher-User-Guide.pdf` (needs Google Chrome). Re-run it after editing the guide.
+
+## Release rules
+
+- Author is YASHURA (hello@yashura.io). Bundle ID and LaunchAgent label are `io.yashura.budsmicswitcher`.
+- When releasing, bump the version in `Sources/main.swift` (`appVersion`), `build.sh` (`CFBundleShortVersionString`), `docs/guide.html`, and `CHANGELOG.md`.
+- The CI workflow pins actions by commit hash; keep it that way when updating.

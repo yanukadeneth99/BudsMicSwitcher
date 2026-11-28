@@ -1,0 +1,24 @@
+# WHAT: compiles the app on every push and pull request. WHY: catches code that no longer builds before anyone installs it.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# WHY: the build only needs to read the code, so the workflow token gets no write access.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      # WHY a full commit hash instead of a version tag: a tag can be moved to different code later, a commit hash can't (protects against supply-chain attacks). This is v4.2.2.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build
+        run: ./build.sh
+      - name: Run a read-only status check
+        run: ./build/BudsMicSwitcher.app/Contents/MacOS/BudsMicSwitcher --status

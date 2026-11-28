@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- BudsMicSwitcher logo by YASHURA: a toggle switch whose knob sits on "headphones" (stereo music), with the mic on the other side, showing the app flipping between the two. -->
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="#14110F"/>
+  <rect x="172" y="392" width="680" height="240" rx="120" fill="#2B2521"/>
+  <!-- Mic side (dimmed, not active) -->
+  <g fill="none" stroke="#8C7F75" stroke-width="18" stroke-linecap="round">
+    <rect x="690" y="440" width="44" height="84" rx="22"/>
+    <path d="M664 500 a48 48 0 0 0 96 0"/>
+    <path d="M712 548 v28 M690 576 h44"/>
+  </g>
+  <!-- Knob on the headphones side (active) -->
+  <circle cx="312" cy="512" r="104" fill="#FF6A3D"/>
+  <g fill="none" stroke="#FFF4E8" stroke-width="18" stroke-linecap="round">
+    <path d="M256 540 v-28 a56 56 0 0 1 112 0 v28"/>
+  </g>
+  <g fill="#FFF4E8">
+    <rect x="242" y="522" width="30" height="50" rx="10"/>
+    <rect x="352" y="522" width="30" height="50" rx="10"/>
+  </g>
+</svg>

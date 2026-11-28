@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- Source of docs/BudsMicSwitcher-User-Guide.pdf. WHY HTML: easy to edit, then docs/make-pdf.sh prints it to PDF with Chrome. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BudsMicSwitcher — User Guide</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #14110F; --paper: #FFF8F0; --card: #FFFFFF; --line: #EDE2D6;
+    --signal: #FF6A3D; --stone: #8C7F75; --soft: #5E544D;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 22mm 20mm 18mm; background: var(--paper); position: relative; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-size: 30px; margin-bottom: 6px; }
+  .lead { color: var(--soft); font-size: 14.5px; line-height: 1.55; margin: 0 0 22px; max-width: 150mm; }
+  p { font-size: 13px; line-height: 1.6; margin: 0 0 10px; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--signal); margin-bottom: 8px; }
+  .footer { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: flex; justify-content: space-between; font-size: 10px; color: var(--stone); }
+
+  /* Cover */
+  .cover { background: var(--ink); color: var(--paper); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 30mm 24mm; }
+  .cover img { width: 120px; height: 120px; margin-bottom: 36px; }
+  .cover h1 { font-size: 54px; line-height: 1.02; margin-bottom: 18px; }
+  .cover .tag { font-size: 19px; line-height: 1.45; color: #D9CCBF; max-width: 135mm; margin-bottom: 44px; }
+  .cover .meta { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
+  .cover .meta b { color: var(--signal); }
+  .cover .footer { color: #6E635B; }
+
+  /* Cards and rows */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+  .row { display: flex; align-items: center; gap: 14px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .pill.good { background: #FFE8DF; color: #B8401B; }
+  .pill.bad { background: #EFE9E3; color: var(--soft); }
+  .arrow { color: var(--stone); font-size: 18px; }
+  .ico { width: 18px; height: 18px; flex: none; }
+  .big-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+  .big-ico.on { background: var(--signal); }
+  .big-ico.off { background: var(--ink); }
+
+  /* Steps */
+  .step { display: flex; gap: 16px; margin-bottom: 14px; }
+  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--signal); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; flex: none; }
+  .step h3 { font-size: 16px; margin: 6px 0 4px; }
+  .step .body { flex: 1; }
+  .term { background: var(--ink); color: #FFF4E8; border-radius: 10px; padding: 11px 14px; font: 12.5px/1.5 "SF Mono", Menlo, monospace; margin: 8px 0 6px; }
+  .term .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3A332E; margin-right: 4px; }
+  .term .cmd::before { content: "$ "; color: var(--signal); }
+  .hint { font-size: 11.5px; color: var(--soft); }
+  kbd { font: 600 11px -apple-system, sans-serif; background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.45; }
+  tr:last-child td { border-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .callout { border-left: 4px solid var(--signal); background: #FFF0E8; border-radius: 0 12px 12px 0; padding: 12px 16px; font-size: 12.5px; line-height: 1.55; margin: 14px 0; }
+  .q { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- Reusable icons, drawn once and referenced with <use>. -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="i-head" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="14" width="4" height="6" rx="1.5" fill="currentColor"/></g>
+    <g id="i-mic" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></g>
+    <g id="i-pause" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></g>
+  </defs>
+</svg>
+
+<!-- 1. Cover -->
+<section class="page cover">
+  <img src="../branding/logo.png" alt="">
+  <h1>BudsMicSwitcher</h1>
+  <div class="tag">Keep your Bluetooth earbuds sounding great on your Mac. Use their microphone only when you're on a call.</div>
+  <div class="meta">User Guide · Version 1.0.0 · by <b>YASHURA</b></div>
+  <div class="footer"><span>github.com/yanukadeneth99/BudsMicSwitcher</span><span>hello@yashura.io</span></div>
+</section>
+
+<!-- 2. The problem and the fix -->
+<section class="page">
+  <div class="eyebrow">Why you need it</div>
+  <h2>Your earbuds have two modes</h2>
+  <p class="lead">Bluetooth earbuds can either play great stereo sound <em>or</em> use their microphone. They can't do both at once. As soon as any app on your Mac uses the earbuds' mic, music switches to "phone call" quality.</p>
+
+  <div class="card">
+    <div class="row">
+      <span class="pill good"><svg class="ico" viewBox="0 0 24 24"><use href="#i-head"/></svg>Music mode</span>
+      <span class="arrow">→</span>
+      <p style="margin:0">Stereo, full quality. The earbuds' mic is <b>off</b>.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <span class="pill bad"><svg class="ico" viewBox="0 0 24 24"><use href="#i-mic"/></svg>Call mode</span>
+      <span class="arrow">→</span>
+      <p style="margin:0">Mono, 16 kHz. Sounds hollow and muffled. The earbuds' mic is <b>on</b>.</p>
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:30px">What BudsMicSwitcher does</div>
+  <h2>It picks the right mic for you</h2>
+  <p class="lead">A tiny app in your menu bar watches for calls. When you're not on a call, it uses your Mac's own mic so your earbuds stay in music mode. When a call starts, it hands the mic over to your earbuds, then switches back when the call ends.</p>
+
+  <table class="card" style="padding:4px 14px">
+    <tr><td style="width:40%"><b>Listening to music or videos</b></td><td>Uses the <b>Mac's mic</b>. Earbuds stay in stereo.</td></tr>
+    <tr><td><b>Zoom, Meet, Teams, Discord call</b></td><td>Uses the <b>earbuds' mic</b>, only while the call lasts.</td></tr>
+    <tr><td><b>Call ends</b></td><td>Back to the <b>Mac's mic</b> within a second.</td></tr>
+  </table>
+
+  <div class="callout"><b>Private by design.</b> BudsMicSwitcher never records or listens to anything. It only checks <em>which</em> apps are using a microphone. It doesn't connect to the internet.</div>
+  <div class="footer"><span>BudsMicSwitcher · User Guide</span><span>2</span></div>
+</section>
+
+<!-- 3. Install -->
+<section class="page">
+  <div class="eyebrow">Set up · about 10 minutes</div>
+  <h2>Install it in 4 steps</h2>
+  <p class="lead">You'll copy three commands into Terminal. You don't need to know how to code. You need macOS 14.2 (Sonoma) or newer.</p>
+
+  <div class="step"><div class="num">1</div><div class="body">
+    <h3>Open Terminal</h3>
+    <p>Press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b>, and press <kbd>Return</kbd>.</p>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div class="body">
+    <h3>Install Apple's developer tools</h3>
+    <p>Paste this and press <kbd>Return</kbd>. A window pops up: click <b>Install</b> and wait until it says it's done.</p>
+    <div class="term"><span class="dot"></span><span class="dot"></span><span class="dot"></span><br><span class="cmd">xcode-select --install</span></div>
+    <div class="hint">If it says "already installed", that's fine. Go to step 3.</div>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div class="body">
+    <h3>Download BudsMicSwitcher</h3>
+    <div class="term"><span class="dot"></span><span class="dot"></span><span class="dot"></span><br><span class="cmd">git clone https://github.com/yanukadeneth99/BudsMicSwitcher.git</span></div>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div class="body">
+    <h3>Install and start it</h3>
+    <div class="term"><span class="dot"></span><span class="dot"></span><span class="dot"></span><br><span class="cmd">cd BudsMicSwitcher &amp;&amp; ./install.sh</span></div>
+    <div class="hint">When it prints <b>Installed</b>, look at the top-right of your screen. A headphones icon <svg class="ico" style="vertical-align:-4px" viewBox="0 0 24 24"><use href="#i-head"/></svg> is now in your menu bar. It starts by itself every time you log in.</div>
+  </div></div>
+
+  <div class="callout">That's it. Connect your earbuds and play some music. It should sound full and clear, even when you open a call app.</div>
+  <div class="footer"><span>BudsMicSwitcher · User Guide</span><span>3</span></div>
+</section>
+
+<!-- 4. Using it -->
+<section class="page">
+  <div class="eyebrow">Everyday use</div>
+  <h2>Reading the menu-bar icon</h2>
+  <p class="lead">There's nothing to do day to day. The icon just tells you what's happening. Click it to see details, pause it, or quit.</p>
+
+  <div class="card"><div class="row"><div class="big-ico on"><svg class="ico" style="color:#fff" viewBox="0 0 24 24"><use href="#i-head"/></svg></div><p style="margin:0"><b>Headphones</b>: no call. Your Mac's mic is in use, so your earbuds stay in stereo.</p></div></div>
+  <div class="card"><div class="row"><div class="big-ico off"><svg class="ico" style="color:#FFF4E8" viewBox="0 0 24 24"><use href="#i-mic"/></svg></div><p style="margin:0"><b>Microphone</b>: you're on a call. Your earbuds' mic is in use.</p></div></div>
+  <div class="card"><div class="row"><div class="big-ico off"><svg class="ico" style="color:#FFF4E8" viewBox="0 0 24 24"><use href="#i-pause"/></svg></div><p style="margin:0"><b>Pause</b>: you paused switching from the menu. Click <b>Pause switching</b> again to turn it back on.</p></div></div>
+
+  <div class="eyebrow" style="margin-top:28px">One-time setting</div>
+  <h2>Tell your call apps to follow the Mac</h2>
+  <p class="lead">Each call app has its own microphone setting. Set it to follow your Mac, so BudsMicSwitcher can move it to your earbuds.</p>
+  <div class="grid2">
+    <div class="card"><p class="q">Zoom</p><p style="margin:0">Settings → Audio → Microphone → <b>Same as System</b></p></div>
+    <div class="card"><p class="q">Discord</p><p style="margin:0">User Settings → Voice &amp; Video → Input Device → <b>Default</b></p></div>
+    <div class="card"><p class="q">Google Meet (browser)</p><p style="margin:0">⋮ More options → Settings → Audio → Microphone → <b>Default</b></p></div>
+    <div class="card"><p class="q">Teams, Slack, others</p><p style="margin:0">In the app's audio or device settings, pick <b>Default</b> or <b>Same as System</b>.</p></div>
+  </div>
+  <p class="hint" style="margin-top:6px">Works with Zoom, Teams, Discord, Slack, FaceTime, WhatsApp, Telegram, and calls in Chrome, Safari, Arc, Brave, Edge and Firefox.</p>
+  <div class="footer"><span>BudsMicSwitcher · User Guide</span><span>4</span></div>
+</section>
+
+<!-- 5. Help -->
+<section class="page">
+  <div class="eyebrow">Help</div>
+  <h2>Questions and fixes</h2>
+  <p class="lead">Most problems are solved by the one-time setting on page 4.</p>
+
+  <div class="card"><p class="q">Music still sounds muffled during a call.</p><p style="margin:0">That's normal. While your earbuds' mic is in use, Bluetooth only allows call-quality sound. Full quality comes back as soon as the call ends.</p></div>
+  <div class="card"><p class="q">The icon doesn't change to a microphone when I join a call.</p><p style="margin:0">Check the app's mic is set to <b>Default / Same as System</b> (page 4). If it still doesn't change, your app may not be on the list yet. Open an issue on the project page, or email us.</p></div>
+  <div class="card"><p class="q">I want to use my earbuds' mic all the time.</p><p style="margin:0">Click the icon and choose <b>Pause switching</b>, then pick your earbuds in System Settings → Sound → Input.</p></div>
+  <div class="card"><p class="q">Is it safe?</p><p style="margin:0">Yes. It's open source, runs without admin rights, never records audio, and never connects to the internet. You can read all of its code on the project page.</p></div>
+  <div class="card"><p class="q">Why can't my earbuds just do both?</p><p style="margin:0">That needs a newer Bluetooth standard called <b>LE Audio</b> on both the earbuds and the Mac. Most earbuds don't have it, and macOS doesn't offer it for regular headphones yet.</p></div>
+
+  <div class="eyebrow" style="margin-top:22px">Remove it</div>
+  <p>Open Terminal and run this. It stops the app and deletes everything it installed.</p>
+  <div class="term"><span class="dot"></span><span class="dot"></span><span class="dot"></span><br><span class="cmd">cd BudsMicSwitcher &amp;&amp; ./uninstall.sh</span></div>
+
+  <div class="callout" style="margin-top:20px"><b>Made by YASHURA.</b> Free and open source under the MIT License.<br>Project: github.com/yanukadeneth99/BudsMicSwitcher · Contact: hello@yashura.io</div>
+  <div class="footer"><span>BudsMicSwitcher · User Guide</span><span>5</span></div>
+</section>
+
+</body>
+</html>

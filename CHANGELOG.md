@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-11-28
+
+### Added
+
+- Menu-bar app that keeps Bluetooth earbuds in stereo by using the built-in mic, and switches to the earbuds' mic only while a call app is recording.
+- Detection for Zoom, Microsoft Teams, Discord, Slack, FaceTime, WhatsApp, Telegram, and the Chrome, Safari, Arc, Brave, Edge and Firefox browsers.
+- `--status` command that shows devices, apps using a mic, and what the app would do.
+- `install.sh` (starts at login) and `uninstall.sh`.
+- User guide PDF, logo and app icon.

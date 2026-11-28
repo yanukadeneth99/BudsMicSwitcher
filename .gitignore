@@ -1,0 +1,10 @@
+# Build output from build.sh (re-created on every build)
+build/
+
+# macOS clutter
+.DS_Store
+
+# Local Claude Code settings and secrets must never be published
+.claude/settings.local.json
+.env
+.env.*
