@@ -34,6 +34,7 @@ When any app opens a Bluetooth Classic headset's mic, macOS moves the headset to
 - `website/` is the product page for https://budsmicswitcher.yashura.io: one static `index.html`, no build step. Hosted on Coolify: Static build pack, Base Directory `/website`, served by Nginx, no build step.
 - `website/assets/` holds copies of `branding/logo.png` and `docs/hero.svg` so the folder works on its own. Re-copy them when the originals change. `og.png` is the 1200x630 social preview image.
 - The install commands appear in README, `docs/guide.html` and `website/index.html`; keep all three in sync.
+- The AI prompts (install, safety review, uninstall) live once in `website/index.html` as hidden `<pre id="prompt-…">` blocks; every "Copy prompt" button points at one with `data-target`. The install and review prompts are also copied into README code blocks; keep them identical.
 
 ## Contributions
 

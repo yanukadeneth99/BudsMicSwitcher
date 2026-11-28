@@ -9,6 +9,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - Product website in `website/` for budsmicswitcher.yashura.io.
 - Ko-fi support links (website, README, GitHub Sponsor button) to fund a signed one-click download.
 - Website FAQs: what to do if a call app isn't supported, and why installing uses Terminal commands.
+- One-click "Copy prompt" buttons for AI assistants: install, safety review and uninstall (website and README).
+- FAQs for people without git, and for checking the code is legit and private.
 
 ### Changed
 

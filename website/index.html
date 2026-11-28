@@ -158,6 +158,25 @@
   details code { font: 13.5px "SF Mono", ui-monospace, Menlo, monospace; background: #F3EBE2; border-radius: 6px; padding: 1px 6px; word-break: break-all; }
   @media (max-width: 760px) { .support-inner { grid-template-columns: 1fr; } }
 
+  /* AI prompt cards */
+  .ai-card { margin-top: 32px; max-width: 760px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+  .ai-card h3 { font-size: 19px; margin-bottom: 6px; }
+  .ai-card > p { color: var(--soft); font-size: 15.5px; }
+  .ai { margin: 14px 0 18px; }
+  .ai-row { display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--cream); border-radius: 14px; padding: 6px 6px 6px 16px; }
+  .ai-badge { font-size: 18px; }
+  .ai-text { flex: 1; font-weight: 600; font-size: 15px; }
+  .copy-prompt { background: var(--signal); color: #fff; }
+  @media (hover: hover) { .copy-prompt:hover { background: #FF7F59; } }
+  .peek summary { font-size: 14px; font-weight: 600; padding: 10px 0 0; color: var(--soft); }
+  .peek summary::after { content: none; }
+  .peek[open] summary { padding-bottom: 8px; }
+  .peek-body { margin: 0; white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font: 13px/1.55 "SF Mono", ui-monospace, Menlo, monospace; color: var(--soft); max-height: 300px; overflow: auto; }
+  /* WHY: the prompt preview is a small inline toggle, so it drops the FAQ divider line and gets an arrow showing it opens. */
+  .peek { border-bottom: 0; }
+  .peek summary::before { content: "▸ "; }
+  .peek[open] summary::before { content: "▾ "; }
+
   footer { background: var(--ink); color: #D9CCBF; padding: 56px 0; font-size: 15px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
   footer a { color: var(--cream); text-underline-offset: 3px; }
@@ -233,6 +252,11 @@
       <div class="eyebrow">Install · about 10 minutes</div>
       <h2>Three commands and you're done</h2>
       <p class="lead">No coding needed. You'll paste three lines into the Terminal app.</p>
+      <div class="ai-card">
+        <h3>Use an AI assistant? Paste one prompt.</h3>
+        <p>Copy this into an AI tool that can run commands on your Mac (like Claude Code, Codex or Cursor). It checks what's needed, reads the code first, installs everything and confirms it works.</p>
+        <div class="ai"><div class="ai-row"><span class="ai-badge" aria-hidden="true">✨</span><span class="ai-text">One prompt, everything installed</span><button class="copy copy-prompt" type="button" data-target="prompt-install">Copy install prompt</button></div><details class="peek"><summary>Read the prompt first</summary><pre class="peek-body" data-source="prompt-install"></pre></details></div>
+      </div>
 
       <div class="steps">
         <div class="step"><div class="num">1</div><div>
@@ -241,7 +265,7 @@
         </div></div>
         <div class="step"><div class="num">2</div><div>
           <h3>Install Apple's free developer tools</h3>
-          <p>A window pops up: click <b>Install</b> and wait. If it says "already installed", skip ahead.</p>
+          <p>A window pops up: click <b>Install</b> and wait. This also installs <b>git</b>, which step 3 needs. If it says "already installed", you're all set.</p>
           <div class="cmd"><code>xcode-select --install</code><button class="copy" type="button">Copy</button></div>
         </div></div>
         <div class="step"><div class="num">3</div><div>
@@ -290,15 +314,51 @@
         <details><summary>Does it work with my earbuds?</summary><p>Yes, if they're Bluetooth. It works with any Bluetooth earbuds or headset, including AirPods, Galaxy Buds, Sony, Bose, Nothing and CMF.</p></details>
         <details><summary>Which call apps does it support?</summary><p>Zoom, Microsoft Teams, Discord, Slack, FaceTime, WhatsApp and Telegram, plus calls in Chrome, Safari, Arc, Brave, Edge and Firefox (like Google Meet).</p></details>
         <details><summary>My call app isn't on the list. What do I do?</summary><p>Tell us and we'll add it. <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/issues/new/choose">Open an issue on GitHub</a> or email <a href="mailto:hello@yashura.io">hello@yashura.io</a> with the app's name. If you can, start a call in it and include the output of this Terminal command, which shows the app's ID: <code>~/Applications/BudsMicSwitcher.app/Contents/MacOS/BudsMicSwitcher --status</code></p></details>
-        <details><summary>Why do I have to type commands? Can't I just download it?</summary><p>Not yet. To let you download and open an app without warnings, Apple requires the developer to sign it with a paid Apple Developer account ($99 a year). Until then, these commands build the app on your own Mac from its public source code, which macOS trusts. Here's what each one does:</p><p><b><code>xcode-select --install</code></b> installs Apple's free developer tools, which turn the source code into an app.<br><b><code>git clone …</code></b> downloads the source code from GitHub, where anyone can read it.<br><b><code>./install.sh</code></b> builds the app, puts it in your Applications folder, and starts it when you log in.</p><p>Want a one-click download instead? <a href="#support">Help fund the developer account.</a></p></details>
+        <details><summary>Why do I have to type commands? Can't I just download it?</summary><p>Not yet. To let you download and open an app without warnings, Apple requires the developer to sign it with a paid Apple Developer account ($99 a year). Until then, these commands build the app on your own Mac from its public source code, which macOS trusts. Here's what each one does:</p><p><b><code>xcode-select --install</code></b> installs Apple's free developer tools, which turn the source code into an app.<br><b><code>git clone …</code></b> downloads the source code from GitHub, where anyone can read it.<br><b><code>./install.sh</code></b> builds the app, puts it in your Applications folder, and starts it when you log in.</p><p>Prefer not to type them yourself? Let an AI assistant do it:</p><div class="ai"><div class="ai-row"><span class="ai-badge" aria-hidden="true">✨</span><span class="ai-text">Installs everything for you</span><button class="copy copy-prompt" type="button" data-target="prompt-install">Copy install prompt</button></div><details class="peek"><summary>Read the prompt first</summary><pre class="peek-body" data-source="prompt-install"></pre></details></div><p>Want a one-click download instead? <a href="#support">Help fund the developer account.</a></p></details>
+        <details><summary>I don't have git. What do I do?</summary><p>You don't need to install it separately. Step 2's command, <code>xcode-select --install</code>, installs Apple's free developer tools, and git comes with them. To check it worked, run <code>git --version</code> in Terminal; it should print a version number.</p></details>
         <details><summary>Why does music still sound muffled during a call?</summary><p>That's Bluetooth itself. While the earbuds' mic is on, only call-quality sound is possible. Full stereo comes back as soon as you hang up.</p></details>
-        <details><summary>Is it safe?</summary><p>Yes. It runs without admin rights, never records audio, and never connects to the internet. It only checks which apps are using a mic. All of its code is on GitHub.</p></details>
-        <details><summary>How do I remove it?</summary><p>Open Terminal and run <code>cd BudsMicSwitcher &amp;&amp; ./uninstall.sh</code>. It removes everything it installed.</p></details>
+        <details><summary>Is it safe?</summary><p>Yes. It runs without admin rights, never records audio, and never connects to the internet. It only checks which apps are using a mic. All of its code is on GitHub, so you don't have to take our word for it. Ask an AI to check it for you:</p><div class="ai"><div class="ai-row"><span class="ai-badge" aria-hidden="true">✨</span><span class="ai-text">Get a second opinion</span><button class="copy copy-prompt" type="button" data-target="prompt-review">Copy safety-check prompt</button></div><details class="peek"><summary>Read the prompt first</summary><pre class="peek-body" data-source="prompt-review"></pre></details></div></details>
+        <details><summary>How can I check the code is legit and private?</summary><p>You don't have to trust us. Here's how to check for yourself:</p><p><b>1. It's all public.</b> The whole app is one file, <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/blob/main/Sources/main.swift">Sources/main.swift</a> (about 240 lines), with a plain-English comment on every part.<br><b>2. You build it yourself.</b> Nothing pre-made is downloaded. Your Mac turns that same public code into the app, so what you read is what runs.<br><b>3. No internet, no audio.</b> The code never opens a network connection and never reads sound. It only asks macOS which apps are using a mic.<br><b>4. Get a second opinion.</b> Paste this into any AI assistant that can read web pages (like ChatGPT, Claude or Gemini). It reviews the code and quotes the exact lines behind each answer.</p><div class="ai"><div class="ai-row"><span class="ai-badge" aria-hidden="true">✨</span><span class="ai-text">AI reviews the code for you</span><button class="copy copy-prompt" type="button" data-target="prompt-review">Copy safety-check prompt</button></div><details class="peek"><summary>Read the prompt first</summary><pre class="peek-body" data-source="prompt-review"></pre></details></div></details>
+        <details><summary>How do I remove it?</summary><p>Open Terminal and run <code>cd BudsMicSwitcher &amp;&amp; ./uninstall.sh</code>. It removes everything it installed. Or let an AI assistant do it:</p><div class="ai"><div class="ai-row"><span class="ai-badge" aria-hidden="true">✨</span><span class="ai-text">Removes everything for you</span><button class="copy copy-prompt" type="button" data-target="prompt-uninstall">Copy uninstall prompt</button></div><details class="peek"><summary>Read the prompt first</summary><pre class="peek-body" data-source="prompt-uninstall"></pre></details></div></details>
         <details><summary>Something isn't working. Where do I go?</summary><p>Open an issue on <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/issues">GitHub</a> or email <a href="mailto:hello@yashura.io">hello@yashura.io</a>.</p></details>
       </div>
     </div>
   </section>
 </main>
+
+
+<!-- AI prompts: written once here, copied by every "Copy prompt" button that points at them (data-target). WHY: lets people who use an AI assistant install or check the app with a single paste. -->
+<div hidden>
+<pre id="prompt-install">Please install BudsMicSwitcher on my Mac for me. It's a free, open-source menu-bar app: https://github.com/yanukadeneth99/BudsMicSwitcher
+
+1. Check my macOS version is 14.2 or newer (run: sw_vers).
+2. Check git works (run: git --version). If it doesn't, run: xcode-select --install, then tell me to click "Install" in the popup and wait until it finishes. This installs Apple's free developer tools, which include git.
+3. Download the code into my home folder: git clone https://github.com/yanukadeneth99/BudsMicSwitcher.git ~/BudsMicSwitcher
+4. Before running anything, read ~/BudsMicSwitcher/install.sh, build.sh and Sources/main.swift, and tell me in two or three plain sentences what they do and whether anything looks unsafe.
+5. If it looks fine, run: ~/BudsMicSwitcher/install.sh (never with sudo).
+6. Confirm it's running with: ~/Applications/BudsMicSwitcher.app/Contents/MacOS/BudsMicSwitcher --status
+7. Remind me to set the microphone in my call apps (Zoom, Discord, Meet, Teams) to "Same as System" or "Default".
+
+Explain each step simply. I'm not technical.</pre>
+<pre id="prompt-review">Please check whether this open-source Mac app is safe and respects my privacy before I install it: https://github.com/yanukadeneth99/BudsMicSwitcher
+
+Read Sources/main.swift, install.sh, uninstall.sh, build.sh and .github/workflows/build.yml, then answer in plain language:
+1. Does it record, store or send any audio?
+2. Does it connect to the internet or send any data anywhere?
+3. What files does it create or change on my Mac, and does it need admin (sudo) rights?
+4. Does it download or run anything hidden at install time?
+5. Your overall verdict: is it safe to install, and why?
+
+Quote the exact lines of code that back up each answer. I'm not technical, so keep it simple.</pre>
+<pre id="prompt-uninstall">Please completely remove the BudsMicSwitcher app from my Mac.
+
+1. Run: ~/BudsMicSwitcher/uninstall.sh
+2. If that file isn't there, do the same steps by hand: run "launchctl bootout gui/$(id -u)/io.yashura.budsmicswitcher", then delete ~/Library/LaunchAgents/io.yashura.budsmicswitcher.plist and ~/Applications/BudsMicSwitcher.app
+3. Check nothing is left running (run: pgrep -fl BudsMicSwitcher should print nothing).
+4. Ask me whether I also want the downloaded code folder ~/BudsMicSwitcher and the log ~/Library/Logs/BudsMicSwitcher.log deleted. Only delete them if I say yes.
+
+Explain each step simply.</pre>
+</div>
 
 <footer>
   <div class="wrap">
@@ -308,17 +368,25 @@
 </footer>
 
 <script>
-  // WHAT: makes each "Copy" button copy its command. WHY: saves people from selecting text by hand, which is error-prone for newcomers.
+  // WHAT: fills each "Read the prompt first" box with the prompt it will copy. WHY: people can see exactly what they paste into an AI before they paste it.
+  document.querySelectorAll('.peek-body').forEach(function (box) {
+    box.textContent = document.getElementById(box.dataset.source).textContent;
+  });
+
+  // WHAT: makes every Copy button work. A command button copies the command next to it; a prompt button copies the prompt named in its data-target. WHY: saves people from selecting text by hand, which is error-prone for newcomers.
   document.querySelectorAll('.copy').forEach(function (button) {
+    var label = button.textContent;
+    var source = button.dataset.target ? document.getElementById(button.dataset.target) : button.previousElementSibling;
     button.addEventListener('click', function () {
-      var code = button.previousElementSibling;
-      function show(label) {
-        button.textContent = label;
-        setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+      function show(text) {
+        button.textContent = text;
+        setTimeout(function () { button.textContent = label; }, 1600);
       }
-      // WHY the fallback: some browsers block clipboard access; then we select the command so the visitor can press ⌘C themselves.
-      navigator.clipboard.writeText(code.textContent).then(function () { show('Copied'); }, function () {
-        window.getSelection().selectAllChildren(code);
+      // WHY the fallback: some browsers block clipboard access; then we select the text so the visitor can press ⌘C themselves.
+      navigator.clipboard.writeText(source.textContent).then(function () { show('Copied ✓'); }, function () {
+        var peek = button.closest('.ai') && button.closest('.ai').querySelector('.peek');
+        if (peek) { peek.open = true; window.getSelection().selectAllChildren(peek.querySelector('.peek-body')); }
+        else { window.getSelection().selectAllChildren(source); }
         show('Press ⌘C');
       });
     });

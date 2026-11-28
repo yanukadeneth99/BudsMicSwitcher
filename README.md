@@ -27,7 +27,27 @@
 
 ## Install
 
-Open the **Terminal** app on your Mac and paste these, one at a time:
+> ✨ **Use an AI assistant?** Paste one prompt into a tool that can run commands on your Mac (like Claude Code, Codex or Cursor) and it installs everything for you.
+>
+> <details><summary><b>Show the install prompt</b> (use the copy button on the box)</summary>
+>
+> ```text
+> Please install BudsMicSwitcher on my Mac for me. It's a free, open-source menu-bar app: https://github.com/yanukadeneth99/BudsMicSwitcher
+>
+> 1. Check my macOS version is 14.2 or newer (run: sw_vers).
+> 2. Check git works (run: git --version). If it doesn't, run: xcode-select --install, then tell me to click "Install" in the popup and wait until it finishes. This installs Apple's free developer tools, which include git.
+> 3. Download the code into my home folder: git clone https://github.com/yanukadeneth99/BudsMicSwitcher.git ~/BudsMicSwitcher
+> 4. Before running anything, read ~/BudsMicSwitcher/install.sh, build.sh and Sources/main.swift, and tell me in two or three plain sentences what they do and whether anything looks unsafe.
+> 5. If it looks fine, run: ~/BudsMicSwitcher/install.sh (never with sudo).
+> 6. Confirm it's running with: ~/Applications/BudsMicSwitcher.app/Contents/MacOS/BudsMicSwitcher --status
+> 7. Remind me to set the microphone in my call apps (Zoom, Discord, Meet, Teams) to "Same as System" or "Default".
+>
+> Explain each step simply. I'm not technical.
+> ```
+>
+> </details>
+
+Or do it yourself. Open the **Terminal** app on your Mac and paste these, one at a time:
 
 ```bash
 xcode-select --install
@@ -42,6 +62,8 @@ cd BudsMicSwitcher && ./install.sh
 ```
 
 When it says **Installed**, a 🎧 icon shows up in your menu bar. That's it.
+
+**No git?** No problem: the first command installs Apple's free developer tools, and git comes with them. Check with `git --version`.
 
 📄 **Prefer pictures?** Follow the [step-by-step guide (PDF)](docs/BudsMicSwitcher-User-Guide.pdf).
 
@@ -74,6 +96,29 @@ cd BudsMicSwitcher && ./uninstall.sh
 ---
 
 ## For the curious
+
+<details>
+<summary><b>Is it safe? How can I check the code is legit?</b></summary>
+
+<br>
+
+You don't have to trust us. The whole app is one file, [Sources/main.swift](Sources/main.swift), with a plain-English comment on every part. Your Mac builds the app from that same public code, so what you read is what runs. It never opens a network connection, never reads audio, and needs no admin rights.
+
+Want a second opinion? Paste this into any AI assistant that can read web pages (like ChatGPT, Claude or Gemini):
+
+```text
+Please check whether this open-source Mac app is safe and respects my privacy before I install it: https://github.com/yanukadeneth99/BudsMicSwitcher
+
+Read Sources/main.swift, install.sh, uninstall.sh, build.sh and .github/workflows/build.yml, then answer in plain language:
+1. Does it record, store or send any audio?
+2. Does it connect to the internet or send any data anywhere?
+3. What files does it create or change on my Mac, and does it need admin (sudo) rights?
+4. Does it download or run anything hidden at install time?
+5. Your overall verdict: is it safe to install, and why?
+
+Quote the exact lines of code that back up each answer. I'm not technical, so keep it simple.
+```
+</details>
 
 <details>
 <summary><b>Why do earbuds sound bad when the mic is on?</b></summary>
