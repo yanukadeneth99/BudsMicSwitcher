@@ -262,7 +262,7 @@
 
   /* The animated switch: the app's idea in one moving picture. Knob moves between music (left) and call (right). */
   .demo { margin: 64px auto 0; width: min(440px, 100%); }
-  .track { position: relative; height: 112px; border-radius: 999px; background: var(--ink-2); }
+  .track { position: relative; height: 112px; border-radius: 999px; background: var(--ink-2); container-type: inline-size; }
   .knob { position: absolute; top: 8px; left: 8px; width: 96px; height: 96px; border-radius: 50%; background: var(--signal); animation: knob 6s var(--ease-out) infinite; }
   .side { position: absolute; top: 50%; width: 96px; display: grid; place-items: center; transform: translateY(-50%); }
   .side svg { width: 40px; height: 40px; }
@@ -273,7 +273,7 @@
   .labels span { position: absolute; inset: 0; }
   .labels .l1 { animation: fade-a 6s ease infinite; }
   .labels .l2 { animation: fade-b 6s ease infinite; opacity: 0; }
-  @keyframes knob { 0%, 42% { transform: translateX(0); background: var(--signal); } 50%, 92% { transform: translateX(calc(min(440px, 100vw - 48px) - 112px)); background: var(--cream); } 100% { transform: translateX(0); background: var(--signal); } }
+  @keyframes knob { 0%, 42% { transform: translateX(0); background: var(--signal); } 50%, 92% { transform: translateX(calc(100cqw - 112px)); background: var(--cream); } 100% { transform: translateX(0); background: var(--signal); } }
   @keyframes icon-left { 0%, 42% { color: var(--cream); } 50%, 92% { color: var(--stone); } 100% { color: var(--cream); } }
   @keyframes icon-right { 0%, 42% { color: var(--stone); } 50%, 92% { color: var(--ink); } 100% { color: var(--stone); } }
   @keyframes fade-a { 0%, 42% { opacity: 1; } 47%, 95% { opacity: 0; } 100% { opacity: 1; } }
@@ -297,7 +297,8 @@
   /* Install steps */
   .install { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .steps { display: grid; gap: 14px; margin-top: 40px; max-width: 760px; }
-  .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; }
+  /* WHY minmax(0, 1fr): a plain 1fr column grows to fit the longest command line, which pushed the whole page wider than phones and tablets. */
+  .step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; align-items: start; }
   .num { width: 44px; height: 44px; border-radius: 50%; background: var(--signal); color: #fff; font-weight: 800; display: grid; place-items: center; }
   .step h3 { font-size: 18px; margin: 10px 0 8px; }
   .step p { color: var(--soft); font-size: 15.5px; }
@@ -362,6 +363,18 @@
 
   @media (max-width: 640px) {
     section { padding: 72px 0; }
+    /* WHY: on phones the command wraps onto several lines instead of hiding off to the side, and the Copy button sits below it. */
+    .cmd { flex-wrap: wrap; padding: 10px 10px 10px 16px; }
+    .cmd code { white-space: pre-wrap; overflow-wrap: anywhere; flex-basis: 100%; }
+    .cmd .copy { margin-left: auto; }
+    /* WHY: the AI prompt row stacks, with a full-width button that is easy to tap. */
+    .ai-row { flex-wrap: wrap; padding: 12px; }
+    .ai-row .copy { flex-basis: 100%; padding: 12px; }
+    .compare img { border-radius: 22px; }
+    .goal { padding: 26px; }
+    .goal-amount { font-size: 52px; }
+    h2 { margin-bottom: 12px; }
+    .lead { font-size: 17px; }
     header nav a:not(:last-child) { display: none; }
     .hero { padding-top: 120px; }
   }
@@ -408,7 +421,7 @@
       <div class="eyebrow">The problem</div>
       <h2>Bluetooth earbuds can't do both at once</h2>
       <p class="lead">The moment any app opens your earbuds' microphone, your Mac switches them to "phone call" sound: mono and muffled. BudsMicSwitcher keeps the earbuds' mic closed until you're actually on a call.</p>
-      <img src="assets/hero.svg" width="1200" height="520" alt="Without the app, music sounds muffled whenever an app has the earbuds' mic open. With the app, music stays in full stereo and the earbuds' mic is used only during calls." loading="lazy">
+      <picture><source media="(max-width: 640px)" srcset="assets/hero-mobile.svg" width="600" height="940"><img src="assets/hero.svg" width="1200" height="520" alt="Without the app, music sounds muffled whenever an app has the earbuds' mic open. With the app, music stays in full stereo and the earbuds' mic is used only during calls." loading="lazy"></picture>
     </div>
   </section>
 
@@ -541,7 +554,7 @@ Explain each step simply.</pre>
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="28" height="28">BudsMicSwitcher</a>
-    <span>Made by <b>YASHURA</b> · <a href="mailto:hello@yashura.io">hello@yashura.io</a> · <a href="https://ko-fi.com/yanukadeneth99" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/blob/main/LICENSE">MIT License</a></span>
+    <span>Made with <span aria-label="love">❤️</span> by <a href="https://yashura.io">Sunny</a> · <a href="mailto:hello@yashura.io">hello@yashura.io</a> · <a href="https://ko-fi.com/yanukadeneth99" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://github.com/yanukadeneth99/BudsMicSwitcher/blob/main/LICENSE">MIT License</a></span>
   </div>
 </footer>
 

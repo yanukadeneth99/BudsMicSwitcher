@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 940" width="600" height="940" font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Phone version of hero.svg: the same before/after story stacked vertically, so the text stays readable on narrow screens. Each moment of the day shows "without" (grey) next to "with" (orange/black). -->
+  <defs>
+    <g id="head" fill="none" stroke-width="5" stroke-linecap="round"><path d="M-16 6v-6a16 16 0 0 1 32 0v6"/><rect x="-20" y="2" width="9" height="14" rx="3"/><rect x="11" y="2" width="9" height="14" rx="3"/></g>
+    <g id="mic" fill="none" stroke-width="5" stroke-linecap="round"><rect x="-7" y="-16" width="14" height="24" rx="7"/><path d="M-14 0a14 14 0 0 0 28 0M0 14v6M-8 20h16"/></g>
+  </defs>
+  <rect width="600" height="940" rx="32" fill="#FFF8F0"/>
+
+  <!-- Column labels -->
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <text x="165" y="62" fill="#14110F">Without</text>
+    <text x="435" y="62" fill="#FF6A3D">With the app</text>
+  </g>
+
+  <!-- Moment 1 -->
+  <text x="40" y="128" font-size="24" font-weight="700" fill="#5E544D">🎵 Listening to music</text>
+  <rect x="40" y="148" width="250" height="140" rx="22" fill="#EFE9E3"/>
+  <text x="165" y="226" font-size="24" font-weight="600" fill="#5E544D" text-anchor="middle">😖 Muffled</text>
+  <rect x="310" y="148" width="250" height="140" rx="22" fill="#FF6A3D"/>
+  <use href="#head" x="435" y="198" stroke="#FFF4E8"/>
+  <text x="435" y="258" font-size="24" font-weight="700" fill="#FFF4E8" text-anchor="middle">Full stereo</text>
+
+  <!-- Moment 2 -->
+  <text x="40" y="358" font-size="24" font-weight="700" fill="#5E544D">📞 On a call</text>
+  <rect x="40" y="378" width="250" height="140" rx="22" fill="#EFE9E3"/>
+  <text x="165" y="456" font-size="24" font-weight="600" fill="#5E544D" text-anchor="middle">🎤 Call works</text>
+  <rect x="310" y="378" width="250" height="140" rx="22" fill="#14110F"/>
+  <use href="#mic" x="435" y="430" stroke="#FFF4E8"/>
+  <text x="435" y="488" font-size="24" font-weight="700" fill="#FFF4E8" text-anchor="middle">Earbuds' mic on</text>
+
+  <!-- Moment 3 -->
+  <text x="40" y="588" font-size="24" font-weight="700" fill="#5E544D">🎵 Listening again</text>
+  <rect x="40" y="608" width="250" height="140" rx="22" fill="#EFE9E3"/>
+  <text x="165" y="686" font-size="24" font-weight="600" fill="#5E544D" text-anchor="middle">😖 Still muffled</text>
+  <rect x="310" y="608" width="250" height="140" rx="22" fill="#FF6A3D"/>
+  <use href="#head" x="435" y="658" stroke="#FFF4E8"/>
+  <text x="435" y="718" font-size="24" font-weight="700" fill="#FFF4E8" text-anchor="middle">Full stereo</text>
+
+  <text x="300" y="812" font-size="20" fill="#8C7F75" text-anchor="middle">"Without" = any app has the earbuds' mic open</text>
+  <text x="300" y="876" font-size="22" font-weight="600" fill="#5E544D" text-anchor="middle">It switches by itself. Nothing to click.</text>
+</svg>
